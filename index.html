@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Bandarbani Jama Masjid — prayer times, notices, donation and contact. বান্দরবানি জামে মসজিদ।">
+<title>Bandarbani Jama Masjid | বান্দরবানি জামে মসজিদ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- ===== Header ===== -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#home" class="brand">
+      <span class="brand-dome">🕌</span>
+      <span class="brand-text">
+        <span class="brand-name" data-i18n="site.name">বান্দরবানি জামে মসজিদ</span>
+        <span class="brand-sub" data-i18n="site.tagline">প্রশান্তি ও ইবাদতের স্থান</span>
+      </span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+
+    <nav class="nav" id="nav">
+      <a href="#home" data-i18n="nav.home">প্রথম পাতা</a>
+      <a href="#prayer" data-i18n="nav.prayer">নামাজের সময়</a>
+      <a href="#about" data-i18n="nav.about">পরিচিতি</a>
+      <a href="#notices" data-i18n="nav.notices">নোটিশ</a>
+      <a href="#donate" data-i18n="nav.donate">দান</a>
+      <a href="#contact" data-i18n="nav.contact">যোগাযোগ</a>
+      <button class="lang-toggle" id="langToggle">
+        <span class="lang-en">English</span>
+        <span class="lang-bn">বাংলা</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== Hero ===== -->
+<section id="home" class="hero">
+  <div class="hero-overlay"></div>
+  <div class="container hero-content">
+    <div class="hero-dome">🕌</div>
+    <p class="hero-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+    <h1 data-i18n="home.welcome">বান্দরবানি জামে মসজিদে স্বাগতম</h1>
+    <p class="hero-sub" data-i18n="home.subtitle">আমাদের সম্প্রদায়ের ইবাদত, শিক্ষা ও মিলনের কেন্দ্র</p>
+    <div class="hero-actions">
+      <a href="#prayer" class="btn btn-gold" data-i18n="home.cta_prayer">নামাজের সময় দেখুন</a>
+      <a href="#donate" class="btn btn-outline" data-i18n="home.cta_donate">দান করুন</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Prayer Times ===== -->
+<section id="prayer" class="section prayer-section">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-motif">۞</span>
+      <h2 data-i18n="prayer.title">আজকের নামাজের সময়</h2>
+      <p class="section-date" id="todayDate"></p>
+    </div>
+
+    <div class="prayer-grid" id="prayerGrid"><!-- filled by JS --></div>
+
+    <div class="jumuah-card">
+      <span class="jumuah-icon">🕋</span>
+      <div>
+        <span class="jumuah-label" data-i18n="prayer.jumuah">জুমার নামাজ</span>
+        <span class="jumuah-time" id="jumuahTime">—</span>
+      </div>
+    </div>
+    <p class="prayer-note" id="prayerMode"></p>
+  </div>
+</section>
+
+<!-- ===== About ===== -->
+<section id="about" class="section about-section">
+  <div class="container about-grid">
+    <div class="about-text">
+      <div class="section-head left">
+        <span class="section-motif">۞</span>
+        <h2 data-i18n="about.title">মসজিদ পরিচিতি</h2>
+      </div>
+      <p data-i18n="about.body1">বান্দরবানি জামে মসজিদ আমাদের গ্রামের একটি কেন্দ্রীয় উপাসনালয়। এখানে প্রতিদিন পাঁচ ওয়াক্ত নামাজ, জুমার নামাজ এবং ধর্মীয় শিক্ষার ব্যবস্থা রয়েছে।</p>
+      <p data-i18n="about.body2">মসজিদটি সম্প্রদায়ের সহযোগিতায় পরিচালিত হয় এবং সকলের জন্য উন্মুক্ত।</p>
+      <div class="about-facts">
+        <div class="fact"><span class="fact-num" data-i18n="about.fact1_num">৫</span><span class="fact-label" data-i18n="about.fact1_label">ওয়াক্ত নামাজ</span></div>
+        <div class="fact"><span class="fact-num" data-i18n="about.fact2_num">১</span><span class="fact-label" data-i18n="about.fact2_label">জুমার জামাত</span></div>
+        <div class="fact"><span class="fact-num">∞</span><span class="fact-label" data-i18n="about.fact3_label">সকলের জন্য উন্মুক্ত</span></div>
+      </div>
+    </div>
+    <div class="about-committee">
+      <h3 data-i18n="about.committee_title">ইমাম ও কমিটি</h3>
+      <ul class="committee-list">
+        <li><span class="role" data-i18n="about.role_imam">ইমাম</span><span class="person" data-i18n="about.imam_name">[ইমামের নাম]</span></li>
+        <li><span class="role" data-i18n="about.role_president">সভাপতি</span><span class="person" data-i18n="about.president_name">[সভাপতির নাম]</span></li>
+        <li><span class="role" data-i18n="about.role_secretary">সম্পাদক</span><span class="person" data-i18n="about.secretary_name">[সম্পাদকের নাম]</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Notices ===== -->
+<section id="notices" class="section notices-section">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-motif">۞</span>
+      <h2 data-i18n="notices.title">নোটিশ ও ঘোষণা</h2>
+    </div>
+    <div class="notice-list" id="noticeList"><!-- filled by JS --></div>
+  </div>
+</section>
+
+<!-- ===== Donation ===== -->
+<section id="donate" class="section donate-section">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-motif">۞</span>
+      <h2 data-i18n="donate.title">দান ও অনুদান</h2>
+      <p class="section-lead" data-i18n="donate.lead">মসজিদের উন্নয়ন ও পরিচালনায় আপনার অবদান রাখুন। জাযাকাল্লাহু খাইরান।</p>
+    </div>
+    <div class="donate-grid">
+      <div class="donate-card bkash">
+        <span class="donate-method" data-i18n="donate.bkash">বিকাশ</span>
+        <span class="donate-number" data-i18n="donate.bkash_num">[বিকাশ নম্বর]</span>
+        <span class="donate-type" data-i18n="donate.personal">পার্সোনাল</span>
+      </div>
+      <div class="donate-card nagad">
+        <span class="donate-method" data-i18n="donate.nagad">নগদ</span>
+        <span class="donate-number" data-i18n="donate.nagad_num">[নগদ নম্বর]</span>
+        <span class="donate-type" data-i18n="donate.personal">পার্সোনাল</span>
+      </div>
+      <div class="donate-card bank">
+        <span class="donate-method" data-i18n="donate.bank">ব্যাংক</span>
+        <span class="donate-number" data-i18n="donate.bank_num">[অ্যাকাউন্ট নম্বর]</span>
+        <span class="donate-type" data-i18n="donate.bank_name">[ব্যাংকের নাম ও শাখা]</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Gallery ===== -->
+<section id="gallery" class="section gallery-section">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-motif">۞</span>
+      <h2 data-i18n="gallery.title">ছবি</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item">🕌</div>
+      <div class="gallery-item">🌙</div>
+      <div class="gallery-item">📿</div>
+      <div class="gallery-item">🕋</div>
+    </div>
+    <p class="gallery-note" data-i18n="gallery.note">মসজিদের প্রকৃত ছবি এখানে যোগ করা হবে।</p>
+  </div>
+</section>
+
+<!-- ===== Contact ===== -->
+<section id="contact" class="section contact-section">
+  <div class="container contact-grid">
+    <div>
+      <div class="section-head left">
+        <span class="section-motif">۞</span>
+        <h2 data-i18n="contact.title">যোগাযোগ</h2>
+      </div>
+      <ul class="contact-list">
+        <li><span class="ci">📍</span><span data-i18n="contact.address">[মসজিদের ঠিকানা], বান্দরবানি গ্রাম</span></li>
+        <li><span class="ci">📞</span><span data-i18n="contact.phone">[ফোন নম্বর]</span></li>
+        <li><span class="ci">🕌</span><span data-i18n="contact.hours">প্রতিদিন ৫ ওয়াক্ত খোলা</span></li>
+      </ul>
+    </div>
+    <div class="map-box">
+      <div class="map-placeholder">
+        <span>🗺️</span>
+        <p data-i18n="contact.map_note">গুগল ম্যাপ লোকেশন এখানে যোগ করা হবে</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span class="footer-dome">🕌</span>
+    <p class="footer-name" data-i18n="site.name">বান্দরবানি জামে মসজিদ</p>
+    <p class="footer-dua" data-i18n="footer.dua">আল্লাহ আমাদের সকলের ইবাদত কবুল করুন। আমীন।</p>
+    <p class="footer-copy">© <span id="year"></span> <span data-i18n="site.name">বান্দরবানি জামে মসজিদ</span></p>
+  </div>
+</footer>
+
+<script src="assets/data/content.js"></script>
+<script src="assets/js/prayer.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bandarbani Jama Masjid — PRD</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm; }
+  :root{
+    --green:#0B6E4F; --green-dark:#08553C; --gold:#C9A227;
+    --cream:#FAF7F0; --ink:#1E1E1E; --muted:#5b5b5b; --line:#e3ddcd;
+  }
+  *{ box-sizing:border-box; }
+  body{
+    font-family:"Segoe UI","Poppins",Arial,"Noto Sans Bengali",sans-serif;
+    color:var(--ink); margin:0; line-height:1.55; font-size:10.5pt; background:#fff;
+  }
+  .bn{ font-family:"Noto Sans Bengali","Nirmala UI","Segoe UI",sans-serif; }
+
+  .cover{
+    text-align:center; page-break-after:always;
+    background:linear-gradient(160deg,#0B6E4F 0%,#08553C 100%);
+    color:#fff; margin:-18mm -16mm 0; padding:16mm;
+    min-height:100vh; display:flex; flex-direction:column; justify-content:center;
+  }
+  .dome{ font-size:64pt; line-height:1; }
+  .cover .tag{ letter-spacing:3px; font-size:11pt; color:var(--gold); margin-bottom:6px; }
+  .cover h1{ font-size:27pt; margin:6px 0 2px; }
+  .cover .bnname{ font-size:18pt; color:var(--gold); margin:0 0 16px; }
+  .cover .sub{ font-size:12.5pt; opacity:.92; }
+  .cover .rule{ width:90px; height:3px; background:var(--gold); margin:16px auto; border:0; }
+  .cover table{ margin:22px auto 0; color:#fff; font-size:10pt; border-collapse:collapse; }
+  .cover td{ border:none; padding:3px 10px; text-align:left; }
+  .cover td:first-child{ color:var(--gold); text-align:right; }
+
+  h2{ color:var(--green-dark); font-size:15pt; margin:22px 0 6px;
+    padding-bottom:5px; border-bottom:2px solid var(--gold); page-break-after:avoid; }
+  h2 .num{ color:var(--gold); margin-right:8px; }
+  h3{ color:var(--green); font-size:11.5pt; margin:12px 0 3px; page-break-after:avoid; }
+  p{ margin:5px 0; }
+  .lead{ color:var(--muted); }
+
+  table{ width:100%; border-collapse:collapse; margin:8px 0; font-size:9.5pt; }
+  th{ background:var(--green); color:#fff; text-align:left; padding:6px 9px; }
+  td{ border:1px solid var(--line); padding:6px 9px; vertical-align:top; }
+  tr:nth-child(even) td{ background:var(--cream); }
+
+  pre{ background:#0f2e24; color:#e8f3ee; border-radius:8px; padding:11px 13px;
+    font-family:"Consolas","Courier New",monospace; font-size:8.5pt; line-height:1.45;
+    border-left:4px solid var(--gold); overflow:auto; }
+  code{ font-family:"Consolas","Courier New",monospace; background:var(--cream);
+    padding:1px 5px; border-radius:4px; font-size:9pt; }
+  pre code{ background:none; padding:0; }
+
+  ul{ margin:5px 0 5px 18px; padding:0; } li{ margin:2px 0; }
+  .section{ page-break-inside:avoid; }
+  .pagebreak{ page-break-before:always; }
+  .swatches{ display:flex; gap:8px; flex-wrap:wrap; margin:6px 0; }
+  .sw{ width:88px; border:1px solid var(--line); border-radius:6px; overflow:hidden; font-size:8pt; }
+  .sw .chip{ height:30px; } .sw .lab{ padding:3px 6px; }
+  .footer{ text-align:center; color:var(--muted); font-size:8.5pt; margin-top:26px;
+    border-top:1px solid var(--line); padding-top:8px; }
+  .badge{ display:inline-block; background:var(--gold); color:#3a2f00; font-size:8pt;
+    padding:1px 7px; border-radius:10px; font-weight:bold; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="dome">🕌</div>
+  <div class="tag">PRODUCT REQUIREMENTS DOCUMENT</div>
+  <h1>Bandarbani Jama Masjid</h1>
+  <div class="bnname bn">বান্দরবানি জামে মসজিদ</div>
+  <hr class="rule">
+  <div class="sub">Bilingual Website — PRD v1.0</div>
+  <div class="sub bn">দ্বিভাষিক ওয়েবসাইট — পিআরডি</div>
+  <table>
+    <tr><td>Version</td><td>1.0 (Draft)</td></tr>
+    <tr><td>Owner</td><td>Masjid Committee</td></tr>
+    <tr><td>Date</td><td>August 2026</td></tr>
+    <tr><td>Status</td><td>Approved for build (pending go)</td></tr>
+  </table>
+</div>
+
+<div class="section">
+<h2><span class="num">1.</span>Overview</h2>
+<p class="lead">A lightweight, fast, fully bilingual (Bengali + English) website for Bandarbani Jama Masjid. It gives the local community and travellers one reliable place to check prayer times, read notices, learn about the masjid, and donate. Built as a static site so it is free to host, loads instantly on slow mobile networks, and is simple to maintain.</p>
+<h3>1.1 Problem Statement</h3>
+<p>Community members have no single trusted online source for accurate daily prayer &amp; Jumu'ah times, Ramadan/Eid announcements, donation details, or basic masjid information. Information spreads by word of mouth — inconsistent and hard to reach for people outside the village.</p>
+<h3>1.2 Solution</h3>
+<p>A mobile-first bilingual website that centralizes all masjid information, updates prayer times automatically (with manual override), and can be updated by editing simple content files — no technical background required.</p>
+</div>
+
+<div class="section">
+<h2><span class="num">2.</span>Goals &amp; Non-Goals</h2>
+<h3>2.1 Goals</h3>
+<ul>
+  <li>Accurate prayer times (auto-calculated + manual override).</li>
+  <li>Seamless Bengali ⇄ English experience with one-click switching.</li>
+  <li>Fast loading on 2G/3G mobile connections common in the village.</li>
+  <li>Free hosting and simple maintenance.</li>
+  <li>Warm, traditional Islamic visual identity.</li>
+</ul>
+<h3>2.2 Non-Goals (Out of Scope for v1)</h3>
+<ul>
+  <li>Online payment processing / gateway (display numbers only).</li>
+  <li>User accounts, login, or member portal.</li>
+  <li>Live streaming of prayers / khutbah.</li>
+  <li>Admin dashboard / CMS backend (content edited via JSON files in v1).</li>
+  <li>Push notifications or a mobile app.</li>
+</ul>
+</div>
+
+<div class="section">
+<h2><span class="num">3.</span>Target Users</h2>
+<table>
+  <tr><th>Persona</th><th>Description</th><th>Primary Need</th></tr>
+  <tr><td>Local worshipper</td><td>Village resident, mobile user, Bengali-first</td><td>Today's prayer times, notices</td></tr>
+  <tr><td>Traveller / visitor</td><td>Passing through, may prefer English</td><td>Location, Jumu'ah time</td></tr>
+  <tr><td>Donor / well-wisher</td><td>Wants to contribute</td><td>Donation numbers, trust info</td></tr>
+  <tr><td>Committee member</td><td>Maintains the site</td><td>Easy content updates</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h2><span class="num">4.</span>User Stories</h2>
+<ul>
+  <li>As a <b>worshipper</b>, I want today's five prayer times on the home page so I know when to come.</li>
+  <li>As a <b>worshipper</b>, I want the site in Bengali so I can read it comfortably.</li>
+  <li>As a <b>visitor</b>, I want to switch to English and find the masjid on a map.</li>
+  <li>As a <b>visitor</b>, I want to know the Jumu'ah time before Friday.</li>
+  <li>As a <b>donor</b>, I want the bKash/Nagad/bank details to contribute.</li>
+  <li>As a <b>community member</b>, I want to read Ramadan and Eid announcements.</li>
+  <li>As a <b>committee member</b>, I want to update times and notices without coding.</li>
+</ul>
+</div>
+
+<div class="section pagebreak">
+<h2><span class="num">5.</span>Functional Requirements</h2>
+<h3>5.1 Language / Bilingual <span class="badge">MUST</span></h3>
+<table>
+  <tr><th>ID</th><th>Requirement</th></tr>
+  <tr><td>FR-1</td><td>Visible language toggle (বাংলা | EN) on every page.</td></tr>
+  <tr><td>FR-2</td><td>Switching updates all text instantly without page reload.</td></tr>
+  <tr><td>FR-3</td><td>Chosen language remembered across visits (localStorage).</td></tr>
+  <tr><td>FR-4</td><td>Bengali renders with a proper web font (Noto Sans Bengali).</td></tr>
+  <tr><td>FR-5</td><td>Default language on first visit = Bengali.</td></tr>
+</table>
+<h3>5.2 Prayer Times <span class="badge">MUST</span></h3>
+<table>
+  <tr><th>ID</th><th>Requirement</th></tr>
+  <tr><td>FR-6</td><td>Display 5 daily prayers + Jumu'ah.</td></tr>
+  <tr><td>FR-7</td><td>Auto mode — calculate from masjid coordinates daily.</td></tr>
+  <tr><td>FR-8</td><td>Manual mode — committee sets exact fixed times.</td></tr>
+  <tr><td>FR-9</td><td>Single config switch (mode: auto | manual) selects source.</td></tr>
+  <tr><td>FR-10</td><td>Highlight the next upcoming prayer.</td></tr>
+</table>
+<h3>5.3 Content Pages <span class="badge">MUST</span></h3>
+<table>
+  <tr><th>ID</th><th>Requirement</th></tr>
+  <tr><td>FR-11</td><td>Home — hero, welcome, today's times, latest notice, quick links.</td></tr>
+  <tr><td>FR-12</td><td>About — history, imam &amp; committee (bilingual).</td></tr>
+  <tr><td>FR-13</td><td>Notices — announcements, newest first.</td></tr>
+  <tr><td>FR-14</td><td>Donation — bKash / Nagad / bank details, clearly labelled.</td></tr>
+  <tr><td>FR-15</td><td>Gallery — photos of the masjid.</td></tr>
+  <tr><td>FR-16</td><td>Contact — phone number + embedded location map.</td></tr>
+</table>
+<h3>5.4 Content Management <span class="badge">SHOULD</span></h3>
+<table>
+  <tr><th>ID</th><th>Requirement</th></tr>
+  <tr><td>FR-17</td><td>All text stored in translations.json (BN + EN pairs).</td></tr>
+  <tr><td>FR-18</td><td>Prayer config in prayer-times.json.</td></tr>
+  <tr><td>FR-19</td><td>Announcements in notices.json (date, title, body, both languages).</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h2><span class="num">6.</span>Non-Functional Requirements</h2>
+<table>
+  <tr><th>ID</th><th>Requirement</th><th>Target</th></tr>
+  <tr><td>NFR-1</td><td>Performance — first load on 3G</td><td>&lt; 3 seconds</td></tr>
+  <tr><td>NFR-2</td><td>Responsive — phone to desktop</td><td>320px → 1440px+</td></tr>
+  <tr><td>NFR-3</td><td>Accessibility — contrast, scalable text</td><td>WCAG AA aim</td></tr>
+  <tr><td>NFR-4</td><td>Hosting cost</td><td>$0</td></tr>
+  <tr><td>NFR-5</td><td>Offline-friendly</td><td>Manual times work offline</td></tr>
+  <tr><td>NFR-6</td><td>Browser support</td><td>Chrome, Firefox, Safari, Edge</td></tr>
+  <tr><td>NFR-7</td><td>Maintainability</td><td>JSON edits, no code changes</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h2><span class="num">7.</span>Technical Approach</h2>
+<table>
+  <tr><th>Layer</th><th>Choice</th></tr>
+  <tr><td>Frontend</td><td>Static HTML + CSS + vanilla JavaScript</td></tr>
+  <tr><td>Data</td><td>JSON files (translations, prayer-times, notices)</td></tr>
+  <tr><td>Prayer calc</td><td>Client-side solar formula (e.g. Karachi method)</td></tr>
+  <tr><td>Fonts</td><td>Noto Sans Bengali (BN), Poppins/Inter (EN)</td></tr>
+  <tr><td>Hosting</td><td>GitHub Pages / Netlify / Cloudflare Pages (free)</td></tr>
+  <tr><td>Domain</td><td>Optional custom domain (~$10/year)</td></tr>
+</table>
+<p><b>Why static:</b> free, extremely fast, secure (no server to hack), and easy to hand off to the committee.</p>
+</div>
+
+<div class="section pagebreak">
+<h2><span class="num">8.</span>Information Architecture</h2>
+<pre>Home
+├── Prayer Times
+├── About
+│   ├── History
+│   └── Committee / Imam
+├── Notices
+├── Donation
+├── Gallery
+└── Contact (map + phone)</pre>
+<p class="lead">Global on every page: header with logo + nav, language toggle, footer with contact.</p>
+</div>
+
+<div class="section">
+<h2><span class="num">9.</span>Design Direction — Traditional Islamic</h2>
+<div class="swatches">
+  <div class="sw"><div class="chip" style="background:#0B6E4F"></div><div class="lab"><b>Green</b><br>#0B6E4F</div></div>
+  <div class="sw"><div class="chip" style="background:#08553C"></div><div class="lab"><b>Dark</b><br>#08553C</div></div>
+  <div class="sw"><div class="chip" style="background:#C9A227"></div><div class="lab"><b>Gold</b><br>#C9A227</div></div>
+  <div class="sw"><div class="chip" style="background:#FAF7F0"></div><div class="lab"><b>Cream</b><br>#FAF7F0</div></div>
+</div>
+<p><b>Motifs:</b> dome silhouette, arched dividers, geometric gold borders. <b>Tone:</b> warm, respectful, welcoming.</p>
+</div>
+
+<div class="section">
+<h2><span class="num">10.</span>Success Metrics</h2>
+<ul>
+  <li>Prayer times are accurate and match the masjid's actual schedule.</li>
+  <li>Committee can update a notice in under 5 minutes.</li>
+  <li>Page loads in under 3 seconds on mobile.</li>
+  <li>Positive community feedback on Bengali readability.</li>
+  <li>Visitors find location + Jumu'ah time without help.</li>
+</ul>
+</div>
+
+<div class="section">
+<h2><span class="num">11.</span>Milestones / Roadmap</h2>
+<table>
+  <tr><th>Phase</th><th>Deliverable</th><th>Status</th></tr>
+  <tr><td>1</td><td>Foundation: structure, theme, mobile layout, Bengali font</td><td>Planned</td></tr>
+  <tr><td>2</td><td>Bilingual toggle (translations wired)</td><td>Planned</td></tr>
+  <tr><td>3</td><td>Prayer times (auto + manual)</td><td>Planned</td></tr>
+  <tr><td>4</td><td>Content: about, notices, donation, gallery, contact</td><td>Planned</td></tr>
+  <tr><td>5</td><td>Launch on free hosting</td><td>Planned</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h2><span class="num">12.</span>Content Checklist (Needed from Committee)</h2>
+<ul>
+  <li>Masjid full name (Bengali + English spelling)</li>
+  <li>Masjid location / coordinates (for auto prayer times)</li>
+  <li>Any fixed manual prayer &amp; Jumu'ah times</li>
+  <li>Donation numbers — bKash / Nagad / bank</li>
+  <li>Masjid history / short description</li>
+  <li>Imam &amp; committee names</li>
+  <li>Contact phone number</li>
+  <li>Photos of the masjid</li>
+</ul>
+</div>
+
+<div class="section">
+<h2><span class="num">13.</span>Risks &amp; Assumptions</h2>
+<table>
+  <tr><th>Risk / Assumption</th><th>Mitigation</th></tr>
+  <tr><td>Auto times may differ from masjid schedule</td><td>Manual override mode available</td></tr>
+  <tr><td>Committee may be non-technical</td><td>JSON documented; simple edits only</td></tr>
+  <tr><td>Slow village internet</td><td>Static site + offline-friendly manual times</td></tr>
+  <tr><td>Content may become outdated</td><td>Clear update guide in README</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h2><span class="num">14.</span>Future Enhancements (v2+)</h2>
+<ul>
+  <li>Simple admin panel / CMS for non-technical editing.</li>
+  <li>Prayer time notifications / reminders.</li>
+  <li>Donation via payment gateway.</li>
+  <li>Event calendar view.</li>
+  <li>Expanded gallery + Islamic resources section.</li>
+</ul>
+</div>
+
+<div class="footer">
+  🕌 &nbsp; Bandarbani Jama Masjid — PRD v1.0 &nbsp;•&nbsp; বান্দরবানি জামে মসজিদ &nbsp;•&nbsp; August 2026
+</div>
+
+</body>
+</html>

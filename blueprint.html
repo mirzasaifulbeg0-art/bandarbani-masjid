@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bandarbani Jama Masjid — Website Blueprint</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm; }
+  :root{
+    --green:#0B6E4F; --green-dark:#08553C; --gold:#C9A227;
+    --cream:#FAF7F0; --ink:#1E1E1E; --muted:#5b5b5b; --line:#e3ddcd;
+  }
+  *{ box-sizing:border-box; }
+  body{
+    font-family:"Segoe UI", "Poppins", Arial, "Noto Sans Bengali", sans-serif;
+    color:var(--ink); margin:0; line-height:1.55; font-size:11pt;
+    background:#fff;
+  }
+  .bn{ font-family:"Noto Sans Bengali","Nirmala UI","Segoe UI", sans-serif; }
+
+  /* Cover */
+  .cover{
+    text-align:center; padding:40mm 0 20mm; page-break-after:always;
+    background:linear-gradient(160deg,#0B6E4F 0%, #08553C 100%);
+    color:#fff; margin:-18mm -16mm 0; padding-left:16mm; padding-right:16mm;
+    min-height:100vh; display:flex; flex-direction:column; justify-content:center;
+  }
+  .dome{ font-size:64pt; line-height:1; }
+  .cover h1{ font-size:30pt; margin:10px 0 4px; letter-spacing:.5px; }
+  .cover .bnname{ font-size:20pt; color:var(--gold); margin:0 0 18px; }
+  .cover .sub{ font-size:13pt; opacity:.92; }
+  .cover .rule{ width:90px; height:3px; background:var(--gold); margin:18px auto; border:0; }
+  .cover .meta{ margin-top:24px; font-size:10pt; opacity:.85; }
+
+  h2{
+    color:var(--green-dark); font-size:16pt; margin:26px 0 6px;
+    padding-bottom:6px; border-bottom:2px solid var(--gold);
+  }
+  h2 .num{ color:var(--gold); margin-right:8px; }
+  h3{ color:var(--green); font-size:12.5pt; margin:16px 0 4px; }
+  p{ margin:6px 0; }
+  .lead{ color:var(--muted); }
+
+  table{ width:100%; border-collapse:collapse; margin:10px 0; font-size:10pt; }
+  th{ background:var(--green); color:#fff; text-align:left; padding:7px 9px; }
+  td{ border:1px solid var(--line); padding:7px 9px; vertical-align:top; }
+  tr:nth-child(even) td{ background:var(--cream); }
+
+  pre{
+    background:#0f2e24; color:#e8f3ee; border-radius:8px; padding:12px 14px;
+    font-family:"Consolas","Courier New",monospace; font-size:9pt; line-height:1.45;
+    overflow:auto; border-left:4px solid var(--gold);
+  }
+  code{ font-family:"Consolas","Courier New",monospace; background:var(--cream);
+    padding:1px 5px; border-radius:4px; font-size:9.5pt; }
+  pre code{ background:none; padding:0; }
+
+  .swatches{ display:flex; gap:8px; flex-wrap:wrap; margin:8px 0; }
+  .sw{ width:96px; border:1px solid var(--line); border-radius:6px; overflow:hidden; font-size:8pt; }
+  .sw .chip{ height:34px; }
+  .sw .lab{ padding:4px 6px; }
+
+  .card{ border:1px solid var(--line); border-left:4px solid var(--gold);
+    background:var(--cream); border-radius:6px; padding:10px 14px; margin:10px 0; }
+
+  .wire{ border:1.5px dashed var(--green); border-radius:8px; padding:0; overflow:hidden; margin:8px 0; }
+  .wire .bar{ background:var(--green); color:#fff; padding:8px 12px; font-size:9.5pt; display:flex; justify-content:space-between; }
+  .wire .row{ padding:10px 12px; border-top:1px dashed var(--line); font-size:9.5pt; }
+  .wire .hero{ background:var(--cream); text-align:center; padding:22px 12px; color:var(--green-dark); font-weight:bold; }
+  .times{ display:flex; gap:6px; flex-wrap:wrap; }
+  .times span{ background:#fff; border:1px solid var(--gold); border-radius:5px; padding:4px 8px; font-size:8.5pt; }
+
+  .section{ page-break-inside:avoid; }
+  ul{ margin:6px 0 6px 18px; padding:0; }
+  li{ margin:3px 0; }
+  .footer{ text-align:center; color:var(--muted); font-size:9pt; margin-top:30px;
+    border-top:1px solid var(--line); padding-top:10px; }
+  .pagebreak{ page-break-before:always; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="dome">🕌</div>
+  <h1>Bandarbani Jama Masjid</h1>
+  <div class="bnname bn">বান্দরবানি জামে মসজিদ</div>
+  <hr class="rule">
+  <div class="sub">Bilingual Website — Design &amp; Build Blueprint</div>
+  <div class="sub bn">দ্বিভাষিক ওয়েবসাইট — নকশা ও নির্মাণ পরিকল্পনা</div>
+  <div class="meta">Bengali &amp; English &nbsp;•&nbsp; Traditional Islamic Design &nbsp;•&nbsp; Prepared August 2026</div>
+</div>
+
+<div class="section">
+<h2><span class="num">1.</span>Project Summary</h2>
+<p class="lead">A fast, mobile-friendly, fully bilingual (Bengali &amp; English) website for Bandarbani Jama Masjid. Built as a lightweight static site so hosting is free, pages load instantly even on slow mobile networks, and content is easy to update through simple data files.</p>
+<table>
+  <tr><th>Item</th><th>Decision</th></tr>
+  <tr><td>Languages</td><td>Bengali (বাংলা) + English, instant toggle</td></tr>
+  <tr><td>Prayer times</td><td>Both — automatic by location <em>and</em> manual override</td></tr>
+  <tr><td>Design style</td><td>Traditional Islamic (green &amp; gold, dome &amp; arch motifs)</td></tr>
+  <tr><td>Technology</td><td>Static HTML / CSS / JavaScript + JSON content files</td></tr>
+  <tr><td>Hosting</td><td>Free — GitHub Pages / Netlify / Cloudflare Pages</td></tr>
+  <tr><td>Running cost</td><td>$0 (optional domain ≈ $10/year)</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h2><span class="num">2.</span>File &amp; Folder Structure</h2>
+<p class="lead">Everything is static — no server, no database. Content lives in the <code>data/</code> JSON files so a non-coder can update text, prayer times and notices.</p>
+<pre>bandarbani-jama-masjid/
+├── index.html              # Home page
+├── assets/
+│   ├── css/style.css       # All styling + theme
+│   ├── js/
+│   │   ├── app.js          # Language toggle + page logic
+│   │   ├── i18n.js         # Loads translations
+│   │   └── prayer.js       # Auto prayer-time calculation
+│   ├── data/
+│   │   ├── translations.json   # All BN + EN text
+│   │   ├── prayer-times.json   # Manual times + location config
+│   │   └── notices.json        # Announcements / events
+│   ├── fonts/NotoSansBengali/
+│   └── img/  (logo, hero, gallery/)
+├── favicon.ico
+└── README.md</pre>
+</div>
+
+<div class="section pagebreak">
+<h2><span class="num">3.</span>Data Models</h2>
+<p class="lead">The three JSON files below are the "control panel" of the site.</p>
+
+<h3>translations.json — every text in both languages</h3>
+<pre>{
+  "nav": {
+    "home":    { "en": "Home",         "bn": "প্রথম পাতা" },
+    "prayer":  { "en": "Prayer Times", "bn": "নামাজের সময়" },
+    "about":   { "en": "About",        "bn": "পরিচিতি" },
+    "notices": { "en": "Notices",      "bn": "নোটিশ" },
+    "donate":  { "en": "Donate",       "bn": "দান" },
+    "contact": { "en": "Contact",      "bn": "যোগাযোগ" }
+  },
+  "home": {
+    "welcome": {
+      "en": "Welcome to Bandarbani Jama Masjid",
+      "bn": "বান্দরবানি জামে মসজিদে স্বাগতম"
+    }
+  }
+}</pre>
+
+<h3>prayer-times.json — supports BOTH auto &amp; manual</h3>
+<pre>{
+  "mode": "auto",                 // "auto" or "manual"
+  "location": { "lat": 23.68, "lng": 90.35, "method": "Karachi" },
+  "manual": {
+    "fajr": "5:00", "dhuhr": "1:30", "asr": "4:45",
+    "maghrib": "6:20", "isha": "8:00", "jumuah": "1:30"
+  }
+}</pre>
+<div class="card"><b>How "both" works:</b> In <code>auto</code> mode times are calculated daily from the location. Switch <code>mode</code> to <code>manual</code> to display the exact times you type in. You get the best of both.</div>
+
+<h3>notices.json — Ramadan / Eid / announcements</h3>
+<pre>[
+  { "date": "2026-03-01",
+    "title": { "en": "Ramadan Begins", "bn": "রমজান শুরু" },
+    "body":  { "en": "Taraweeh after Isha", "bn": "এশার পর তারাবিহ" } }
+]</pre>
+</div>
+
+<div class="section pagebreak">
+<h2><span class="num">4.</span>Design System — Traditional Islamic</h2>
+<div class="swatches">
+  <div class="sw"><div class="chip" style="background:#0B6E4F"></div><div class="lab"><b>Primary Green</b><br>#0B6E4F</div></div>
+  <div class="sw"><div class="chip" style="background:#08553C"></div><div class="lab"><b>Dark Green</b><br>#08553C</div></div>
+  <div class="sw"><div class="chip" style="background:#C9A227"></div><div class="lab"><b>Gold</b><br>#C9A227</div></div>
+  <div class="sw"><div class="chip" style="background:#FAF7F0"></div><div class="lab"><b>Cream</b><br>#FAF7F0</div></div>
+  <div class="sw"><div class="chip" style="background:#1E1E1E"></div><div class="lab"><b>Ink</b><br>#1E1E1E</div></div>
+</div>
+<table>
+  <tr><th>Element</th><th>Choice</th></tr>
+  <tr><td>Bengali font</td><td class="bn">Noto Sans Bengali — নমুনা লেখা</td></tr>
+  <tr><td>English font</td><td>Poppins / Inter</td></tr>
+  <tr><td>Headings</td><td>Gold, with dome / arch motif above section titles</td></tr>
+  <tr><td>Motifs</td><td>Arched dividers, dome silhouette in hero, geometric gold borders</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h2><span class="num">5.</span>Home Page Wireframe</h2>
+<div class="wire">
+  <div class="bar"><span>🕌 Masjid Name &nbsp; | &nbsp; Nav</span><span>[ বাংলা | EN ]</span></div>
+  <div class="hero">HERO IMAGE + Welcome message</div>
+  <div class="row"><b>⏰ Today's Prayer Times</b>
+    <div class="times" style="margin-top:6px">
+      <span>Fajr</span><span>Dhuhr</span><span>Asr</span><span>Maghrib</span><span>Isha</span><span>Jumu'ah</span>
+    </div>
+  </div>
+  <div class="row">📢 Latest Notices &nbsp;&nbsp;|&nbsp;&nbsp; 📷 Gallery preview</div>
+  <div class="row">💚 Donate (bKash / Nagad) &nbsp;&nbsp;|&nbsp;&nbsp; 📍 Location map</div>
+  <div class="row">Footer: contact • committee • © masjid</div>
+</div>
+</div>
+
+<div class="section">
+<h2><span class="num">6.</span>How the Language Toggle Works</h2>
+<pre>User clicks [ বাংলা ]
+  → app.js sets lang = "bn"
+  → i18n.js finds every element with data-i18n="nav.home"
+  → replaces text with translations["nav"]["home"]["bn"]
+  → saves the choice to localStorage (remembered next visit)
+  → sets &lt;html lang="bn"&gt; and applies the Bengali font</pre>
+<p>Every visible element carries a <code>data-i18n="key"</code> attribute, so one function swaps the entire page instantly — no reload.</p>
+</div>
+
+<div class="section pagebreak">
+<h2><span class="num">7.</span>Prayer Time Logic</h2>
+<pre>if mode == "manual":
+    show the fixed times from prayer-times.json
+if mode == "auto":
+    read location (lat, lng, method)
+    calculate today's 5 waqt with the solar formula
+    highlight the NEXT upcoming prayer
+    (Jumu'ah shown separately on Fridays)</pre>
+</div>
+
+<div class="section">
+<h2><span class="num">8.</span>Build Roadmap</h2>
+<table>
+  <tr><th>Phase</th><th>Work</th><th>Result</th></tr>
+  <tr><td>1 — Foundation</td><td>Page structure, theme, mobile layout, Bengali font</td><td>Site skeleton visible</td></tr>
+  <tr><td>2 — Language</td><td>i18n.js + translations.json toggle</td><td>BN ↔ EN switching works</td></tr>
+  <tr><td>3 — Prayer times</td><td>prayer.js auto calc + manual mode</td><td>Live daily times</td></tr>
+  <tr><td>4 — Content</td><td>About, notices, donation, gallery, contact + map</td><td>Full site</td></tr>
+  <tr><td>5 — Launch</td><td>Deploy to Netlify / GitHub Pages</td><td>Live website 🌐</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h2><span class="num">9.</span>Content Needed Before Launch</h2>
+<ul>
+  <li>Masjid full name (বাংলা + English spelling)</li>
+  <li>Village location for auto prayer times + any fixed manual times</li>
+  <li>Donation numbers — bKash / Nagad / bank</li>
+  <li>A few photos of the masjid</li>
+  <li>Committee / Imam names + contact phone number</li>
+</ul>
+</div>
+
+<div class="footer">
+  🕌 &nbsp; Bandarbani Jama Masjid — Website Blueprint &nbsp;•&nbsp; বান্দরবানি জামে মসজিদ &nbsp;•&nbsp; Page prepared for planning
+</div>
+
+</body>
+</html>
